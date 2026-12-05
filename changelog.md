@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Fixes
+
+- [#5038](https://github.com/ignite/cli/pull/5038) Export the chain state with the daemon's `--output-document` flag, so a chain whose logs go to stdout (Cosmos SDK v0.55) starts again after `chain serve` stops.
+
 ## [`v30.0.0`](https://github.com/ignite/cli/releases/tag/v30.0.0)
 
 ### Breaking
