@@ -35,6 +35,7 @@ const (
 	optionKeyringBackend                   = "--keyring-backend"
 	optionChainID                          = "--chain-id"
 	optionOutput                           = "--output"
+	optionOutputDocument                   = "--output-document"
 	optionRecover                          = "--recover"
 	optionAddress                          = "--address"
 	optionAmount                           = "--amount"
@@ -496,9 +497,14 @@ func (c ChainCmd) UnsafeResetCommand() step.Option {
 }
 
 // ExportCommand returns the command to export the state of the blockchain into a genesis file.
-func (c ChainCmd) ExportCommand() step.Option {
+// The optional outputDocument is the file the daemon writes the genesis to. Prefer it over reading
+// the command's output, where the daemon's logs can be mixed with the genesis.
+func (c ChainCmd) ExportCommand(outputDocument ...string) step.Option {
 	command := []string{
 		commandExportGenssis,
+	}
+	if len(outputDocument) > 0 && outputDocument[0] != "" {
+		command = append(command, optionOutputDocument, outputDocument[0])
 	}
 	return c.daemonCommand(command)
 }
