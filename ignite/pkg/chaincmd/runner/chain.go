@@ -251,21 +251,7 @@ func (r Runner) Export(ctx context.Context, exportedFile string) error {
 		return err
 	}
 
-	stdout, stderr := newBuffer(), newBuffer()
-	if err := r.run(ctx, runOptions{stdout: stdout, stderr: stderr}, r.chainCmd.ExportCommand()); err != nil {
-		return err
-	}
-
-	// Exported genesis is written on stderr from Cosmos-SDK v0.44.0
-	var exportedState []byte
-	if stdout.Len() > 0 {
-		exportedState = stdout.Bytes()
-	} else {
-		exportedState = stderr.Bytes()
-	}
-
-	// Save the new state
-	return os.WriteFile(exportedFile, exportedState, 0o600)
+	return r.run(ctx, runOptions{}, r.chainCmd.ExportCommand(exportedFile))
 }
 
 // EventSelector is used to query events.
